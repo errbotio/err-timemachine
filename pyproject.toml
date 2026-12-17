@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "errbot-plugin-timemachine"
+version = "0.1.0"
+description = "Errbot plugin recording your chat history in a Whoosh index."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "Whoosh>=2.7.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "errbot>=6.2.1",
+    "pre-commit>=4.0",
+    "pytest>=9.0",
+    "ruff>=0.15.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/errbotio/err-timemachine"
+Repository = "https://github.com/errbotio/err-timemachine"
+
+[project.entry-points."errbot.plugins"]
+timemachine = "timemachine:TimeMachine"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+timemachine = ["*.plug", "templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
