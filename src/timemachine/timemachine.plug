@@ -1,12 +1,12 @@
 [Core]
 Name = TimeMachine
-Module = timeMachine
-
-[Python]
-Version = 2+
+Module = timemachine
 
 [Documentation]
 Description = let's go back in time !
 
+[Python]
+Version = 3
+
 [Errbot]
-Min = 4.0.0
+min = 6.1.0
